@@ -8,8 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./build.cmd
-      - run: ./MiniBrowser.exe --test
-        shell: cmd
+      - run: exit (Start-Process .\MiniBrowser.exe -ArgumentList "--test" -Wait -PassThru).ExitCode
       - uses: actions/upload-artifact@v4
         with:
           name: MiniBrowser-Windows
